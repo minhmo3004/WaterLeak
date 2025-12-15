@@ -1,0 +1,792 @@
+// ========================================
+// MAIN DASHBOARD COMPONENT STYLES
+// ========================================
+
+// ========================================
+// 1. MAIN CONTAINER
+// ========================================
+.dashboard-container {
+  padding: 24px;
+  background: #e7e7ff;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// ========================================
+// 2. STATISTICS CARDS SECTION
+// ========================================
+
+// Stats Row Container
+.stats-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+// Individual Stat Card
+.stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  // Clickable card styles
+  &.clickable-card {
+    cursor: pointer;
+    user-select: none;
+    
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+      
+      .card-hover-indicator {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    &:active {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// Card hover indicator
+.card-hover-indicator {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: #667eea;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+// Stat Card Elements
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+}
+
+.anomaly-card .stat-icon {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.verified-card .stat-icon {
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+// ========================================
+// 3. MAIN CONTENT LAYOUT
+// ========================================
+.main-content-section {
+  display: flex;
+  gap: 24px;
+  height: calc(100vh - 300px);
+  min-height: 500px;
+}
+
+// ========================================
+// 4. DATA TABLE SECTION (LEFT - 40%)
+// ========================================
+
+// Table Container
+.table-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 40%;
+  flex-shrink: 0;
+}
+
+// Table Header
+.table-header {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.header-title-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.table-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+
+.search-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.search-box {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 14px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+}
+
+// Data Table Styles
+.table-wrapper {
+  position: relative;
+  height: calc(100% - 120px); 
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-header-container {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+  border-bottom: 2px solid #e1e5e9;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .data-table {
+    margin-bottom: 0;
+  }
+}
+
+.table-body-container {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  // Tùy chỉnh thanh cuộn
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+    border: 2px solid #f1f1f1;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+
+  thead {
+    background: #438cd5;
+    
+    tr {
+      height: 56px; 
+
+    }
+  }
+
+  th {
+    padding: 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    color: #ffffff;
+    position: relative;
+    background: #438cd5;
+    white-space: nowrap;
+
+    &:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    &:last-child {
+      border-top-right-radius: 8px;
+    }
+  }
+
+  td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f3f4;
+    font-size: 14px;
+    color: #333;
+    background: white;
+  }
+
+  tbody tr {
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Table Cell Specific Styles
+// .station-name {
+//   font-weight: 500;
+//   color: #2c3e50;
+// }
+
+.station-text {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.branch {
+  color: #666;
+  font-size:small;
+}
+
+.flow-rate {
+  font-weight: 500;
+  color: #2c3e50;
+  text-align: right;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 40px 24px;
+}
+
+// ========================================
+// 5. DETAIL SECTION (RIGHT - 60%)
+// ========================================
+
+// Detail Container
+.detail-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-title-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-tabs-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.detail-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+// Header Tabs Styling
+.header-tabs {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header-tab-button {
+  flex: 1;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  text-align: center;
+  
+  &.active {
+    background: white;
+    color: #4285f4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+    transform: translateY(-1px);
+  }
+
+  &:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.6);
+    color: #333;
+    transform: translateY(-0.5px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.detail-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+// ========================================
+// 6. CHART SECTION
+// ========================================
+
+// Chart Container
+.chart-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// Chart Tabs Container
+.chart-tabs-container {
+  flex-shrink: 0;
+}
+
+.chart-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f5f5f5;
+  padding: 4px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+
+  &.active {
+    background: white;
+    color: #4285f4;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+  }
+
+  &:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.7);
+    color: #333;
+  }
+}
+
+// Chart Content
+.chart-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+// Chart Header Info
+.chart-header-info {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.chart-main-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+}
+
+.chart-subtitle {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  margin: 0;
+}
+
+// Chart Legend is now integrated into SVG
+
+// Professional Chart Wrapper
+.chart-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+// Chart Container with Grid
+.chart-container-with-grid {
+  flex: 1;
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin: 4px;
+}
+
+.flow-chart {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border-radius: 8px;
+}
+
+// X-axis
+.chart-x-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 50px 0 80px;
+}
+
+.x-axis-label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+// ========================================
+// 7. STATUS & CONFIDENCE BADGES
+// ========================================
+
+// Status Badges
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-normal {
+  background-color: #08ef3e;
+  color: #155724;
+}
+
+.status-anomaly {
+  background-color: #f8d7da;
+  color: #b81424;
+}
+
+.status-lost {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-unknown {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+// Confidence Badges
+.confidence-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.confidence-high {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.confidence-medium {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.confidence-low {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+// ========================================
+// 8. RESPONSIVE DESIGN
+// ========================================
+
+// Tablet Breakpoint (1200px and below)
+@media (max-width: 1200px) {
+  .main-content-section {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .table-section,
+  .detail-section {
+    width: 100%;
+  }
+
+  .table-section {
+    max-height: 400px;
+  }
+
+  .detail-section {
+    min-height: 500px;
+  }
+}
+
+// Mobile Breakpoint (768px and below)
+@media (max-width: 768px) {
+  // Main Container
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  // Statistics Section
+  .stats-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .stat-number {
+    font-size: 28px;
+  }
+
+  // Main Content Layout
+  .main-content-section {
+    gap: 16px;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .table-section,
+  .detail-section {
+    width: 100%;
+  }
+
+  // Headers
+  .table-header,
+  .detail-header {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .table-header {
+    flex-direction: column;
+  }
+
+  .header-title-row,
+  .header-tabs-row {
+    justify-content: flex-start;
+  }
+
+  .header-tabs {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .header-tab-button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  // Search
+  .search-box {
+    width: 100%;
+  }
+
+  // Data Table
+  .data-table {
+    min-width: 700px;
+
+    th,
+    td {
+      padding: 12px 8px;
+      font-size: 12px;
+    }
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  // Chart Section
+  .detail-content {
+    padding: 16px;
+  }
+
+  .chart-content {
+    padding: 16px;
+  }
+
+  .chart-tabs {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .tab-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  // Legend now integrated in SVG, no separate styling needed
+
+  .chart-wrapper {
+    min-height: 250px;
+  }
+
+  .chart-container-with-grid {
+    border-radius: 6px;
+    margin: 2px;
+  }
+
+  .flow-chart {
+    min-height: 280px;
+  }
+
+  .x-axis-label {
+    font-size: 9px;
+    transform: rotate(-60deg);
+  }
+
+  .chart-x-axis {
+    padding: 0 30px 0 60px;
+  }
+}

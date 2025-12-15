@@ -1,0 +1,90 @@
+<div class="water-meter-page">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-icon">
+      <i class="fas fa-tachometer-alt"></i>
+    </div>
+    <h1 class="page-title">Thông tin đồng hồ</h1>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="filter-section">
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Tìm theo tên đồng hồ"
+        [ngModel]="filter().searchTerm"
+        (input)="onSearchTermChange($event)"
+      >
+      <i class="fas fa-search search-icon"></i>
+    </div>
+    
+    <div class="filter-dropdown">
+      <select 
+        class="status-filter"
+        [ngModel]="filter().statusFilter"
+        (ngModelChange)="onStatusFilterChange($event)"
+      >
+        <option value="">Lọc theo trạng thái</option>
+        <option value="Normal">Bình thường</option>
+        <option value="On fixing">Đang sửa chữa</option>
+        <option value="Anomaly detected">Phát hiện bất thường</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Container with Professional Scroll -->
+  <div class="table-container">
+    <!-- Fixed Header -->
+    <div class="table-header-fixed">
+      <table class="water-meter-table header-table">
+        <thead>
+          <tr>
+            <th>Tên trạm</th>
+            <th>Chi nhánh</th>
+            <th>Trạng thái</th>
+            <th>Ngày tham gia</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+      </table>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="table-body-scrollable">
+      <table class="water-meter-table body-table">
+        <tbody>
+          <ng-container *ngFor="let meter of filteredMeters(); trackBy: trackByMeterId">
+            <!-- Main Row -->
+            <tr 
+              class="table-row"
+              [class.selected]="meter.selected"
+              [class.expanded]="meter.expanded"
+            >
+              <td class="name-column">{{ meter.name }}</td>
+              <td class="address-column">{{ meter.branchName }}</td>
+              <td class="status-column">
+                <span class="status-badge" [ngClass]="getStatusClass(meter.status)">
+                  {{ getStatusText(meter.status) }}
+                </span>
+              </td>
+              <td class="date-column">
+                {{ meter.installationDate | date:'dd/MM/yyyy' }}
+              </td>
+              <td class="actions-column">
+                <button 
+                    class="detail-btn primary"
+                    (click)="viewChart(meter.id)"
+                  >
+                    <i class="fas fa-chart-line"></i>
+                    Xem biểu đồ
+                  </button>
+              </td>
+            </tr>         
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
